@@ -1,3 +1,9 @@
-from django.shortcuts import render
+from rest_framework import viewsets
 
-# Create your views here.
+from .models import ToDo
+from .serializers import ToDoSerializer
+
+
+class ToDoViewSet(viewsets.ModelViewSet):
+    queryset = ToDo.objects.order_by('id')
+    serializer_class = ToDoSerializer
